@@ -91,6 +91,7 @@
 
 - **Pre-compressed JS and CSS** (containers #128). nginx sends a Brotli (`.br`) or gzip (`.gz`) copy of the built JS and CSS instead of compressing them on every request. The image build makes the copies fresh; Brotli comes from Alpine's `nginx-mod-http-brotli`. Other responses are still gzipped on the fly.
 - **JS and CSS are revalidated on every page load** (`static/nginx/site.conf`). They were cached for 5 days, but their URL (`public/js/v<VERSION>/...`) only changes with `VERSION`, so after a beta or a redeploy browsers kept running the old code until the cache expired or a hard refresh. nginx now sends `Cache-Control: no-cache`: browsers keep their copy and get a `304` while it is unchanged, so only changed files are downloaded again. Images keep the 5-day cache.
+- **Map templates are revalidated too** (`static/nginx/site.conf`). The JS fetches its Mustache templates (`public/templates/**.html`) at runtime, and nginx sent them without a cache header, so browsers chose their own cache time. After a redeploy a browser could run the new JS with old templates: new buttons were missing, or removed ones did nothing. They now get `Cache-Control: no-cache` like JS and CSS. Behind Cloudflare, set **Browser Cache TTL** to **Respect Existing Headers**, or Cloudflare replaces `no-cache` with its own browser cache time (4 hours by default).
 
 ### Documentation
 
