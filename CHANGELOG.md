@@ -59,6 +59,7 @@
 
 ### Changes
 
+- **MariaDB writes its log to disk once a second instead of on every commit** (`innodb_flush_log_at_trx_commit=2`). Saves no longer wait on the disk, which makes pasting signatures much faster on slow or busy disks. A power cut or OS crash can lose about the last second of changes. Remove the `command:` line from `pf-db` to go back.
 - **Links point at goryn-clade** (pathfinder #308, #322, containers #137). The default `REPO` and `CONTACT` in `pathfinder.ini` (login page, `/setup`, the page's JSON-LD) and the Composer and npm package metadata name goryn-clade. The original author credit stays. Wiki links still point at the exodus4d wiki, where the pages exist; the gulp help links to `Gulp.Js`.
 - **No original site URL in the defaults** (pathfinder #318). The default production `URL` in `environment.ini` is now built from the request scheme and server name. The Sass banner in the built CSS names goryn-clade/pathfinder.
 - **`.htaccess_HTTP` no longer sets a PHP error log path** (pathfinder #308). Its `php_value error_log` line pointed at the original author's server. Apache users who relied on it should set their own path.
