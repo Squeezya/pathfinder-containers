@@ -2,6 +2,10 @@ name: pathfinder
 services:
   pf-db:
     image: mariadb:10.11
+    # write the InnoDB log to disk once a second instead of on every commit.
+    # Saves stop waiting on the disk (a 10-signature paste is 10 commits).
+    # A power cut or OS crash can lose about the last second of changes. A crash of MariaDB itself loses nothing.
+    command: --innodb-flush-log-at-trx-commit=2
     environment:
       MYSQL_ROOT_PASSWORD: $MYSQL_PASSWORD
     volumes:
