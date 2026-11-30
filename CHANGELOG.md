@@ -66,6 +66,7 @@
 - **Less console noise in the map client** (pathfinder #284). Info lines that traced normal use no longer appear in the browser console. Warnings and unusual conditions are still logged.
 - **`SLOW_REQUEST` removed** from the static `pathfinder.ini` (containers #139). The app dropped the slow request log, so the key did nothing.
 - **Valkey `maxmemory` raised from 64 MB to 256 MB** in `config/redis/redis.conf`. At 64 MB the cache filled up and evicted keys, which can include idle login sessions.
+- **Maps hold up to 200 systems** (`MAX_SYSTEMS` in the static `pathfinder.ini`, was 100) for private, corporation and alliance maps. Region maps of a whole region with nearby allied systems went past 100.
 
 ### PHP 8.5 and dependencies
 
