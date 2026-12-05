@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- **Large maps update in open browsers again.** The WebSocket server dropped map updates over 384 KB and logged `Buffer size exceeded`. The `pf-websocket` image now allows 4 MB. Rebuild or pull the image.
+
 ### Upgrade notes
 
 - **On the host, `./logs` and its files are now owned by UID 65534.** The WebSocket server runs as `nobody` (containers #131). Root-owned files from older versions are handed over on the next start. No manual step.
