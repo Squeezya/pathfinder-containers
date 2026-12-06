@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- **Wormhole watch can send Discord direct messages.** Set `DISCORD_BOT_TOKEN` in `.env` to turn it on. Users then enter their Discord user ID instead of a webhook URL. The bot sends a one-time code to that ID, and the ID is only used once the user types the code back. Discord only delivers a DM when the user shares a server with the bot and allows DMs from server members. Webhooks keep working. Leave the token blank to offer webhooks only.
+
+### Upgrade notes (wormhole watch)
+
+- **New table `watch_rule`.** Run **Fix columns/keys** in `/setup`, then delete the `*.schema` keys in Valkey.
+
 ### Fixed
 
 - **Large maps update in open browsers again.** The WebSocket server dropped map updates over 384 KB and logged `Buffer size exceeded`. The `pf-websocket` image now allows 4 MB. Rebuild or pull the image.
