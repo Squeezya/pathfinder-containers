@@ -97,6 +97,8 @@ If you are upgrading, follow [MIGRATION-v2-to-v3.md](MIGRATION-v2-to-v3.md) - it
      - `esi-clones.read_clones.v1`
      - `esi-characters.read_corporation_roles.v1`
      - `esi-search.search_structures.v1`
+     - `esi-assets.read_assets.v1`
+     - `esi-characters.read_blueprints.v1`
    - Set "CALLBACK URL" to `https://[YOUR_DOMAIN]/sso/callbackAuthorization`
 
 2. **Clone the latest release**

@@ -4,7 +4,13 @@
 
 ### Added
 
+- **Blueprint prices window.** The menu entry lists the blueprint copies in your ship and in the station or structure you are docked in, with asking prices from public contracts. The server downloads the prices from EVE Ref every 30 minutes.
 - **Wormhole watch can send Discord direct messages.** Set `DISCORD_BOT_TOKEN` in `.env` to turn it on. Users then enter their Discord user ID instead of a webhook URL. The bot sends a one-time code to that ID, and the ID is only used once the user types the code back. Discord only delivers a DM when the user shares a server with the bot and allows DMs from server members. Webhooks keep working. Leave the token blank to offer webhooks only.
+
+### Upgrade notes (blueprint prices)
+
+- **Two new ESI scopes: `esi-assets.read_assets.v1` and `esi-characters.read_blueprints.v1`.** Add them to your app on developers.eveonline.com first, then to `CCP_ESI_SCOPES` in `.env`. Every character has to log in again.
+- **The `pf` image now has the PHP `bz2` extension.** Rebuild or pull the image.
 
 ### Upgrade notes (wormhole watch)
 

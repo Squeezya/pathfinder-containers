@@ -14,9 +14,9 @@ FROM php:${PHP_VERSION}-fpm-alpine AS base
 ARG PECL_REDIS_VERSION=6.3.0
 ARG PECL_IGBINARY_VERSION=3.2.17RC1
 
-RUN apk add --no-cache libpng icu-libs \
-    && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS libpng-dev icu-dev \
-    && docker-php-ext-install gd intl pdo_mysql \
+RUN apk add --no-cache libpng icu-libs libbz2 \
+    && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS libpng-dev icu-dev bzip2-dev \
+    && docker-php-ext-install bz2 gd intl pdo_mysql \
     && (php -m | grep -q '^Zend OPcache$' || docker-php-ext-install opcache) \
     && pecl channel-update pecl.php.net \
     && pecl install redis-${PECL_REDIS_VERSION} && docker-php-ext-enable redis \
