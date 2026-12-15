@@ -4,7 +4,7 @@
 
 ### Added
 
-- **EVE-Scout signatures on region maps.** For the regions in `[PLUGIN.EVE_SCOUT] SIGNATURE_REGIONS` (`config/pathfinder/plugin.ini`, Providence here), the signature of each public Thera and Turnur connection is added to its system every 5 minutes. It is removed when EVE-Scout drops the connection, unless somebody changed or linked it. Leave the setting empty to turn it off.
+- **EVE-Scout signatures on region maps.** For the regions in `[PLUGIN.EVE_SCOUT] SIGNATURE_REGIONS` (`config/pathfinder/plugin.ini`, Providence here), every 5 minutes each public Thera and Turnur connection is added to the region map, and its signature gets the wormhole type and "Leads to". A signature you already scanned is filled in the same way. When EVE-Scout drops the connection, the connection and the added signature are removed, unless somebody changed that signature. Your own signatures are only unlinked. Leave the setting empty to turn it off.
 - **Blueprint prices window.** The menu entry lists the blueprint copies in your ship and in the station or structure you are docked in, with asking prices from public contracts. The server downloads the prices from EVE Ref every 30 minutes.
 - **Wormhole watch can send Discord direct messages.** Set `DISCORD_BOT_TOKEN` in `.env` to turn it on. Users then enter their Discord user ID instead of a webhook URL. The bot sends a one-time code to that ID, and the ID is only used once the user types the code back. Discord only delivers a DM when the user shares a server with the bot and allows DMs from server members. Webhooks keep working. Leave the token blank to offer webhooks only.
 
